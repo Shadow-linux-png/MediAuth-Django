@@ -1,0 +1,56 @@
+{% extends "users/base.html" %}
+{% block title %}Doctor Dashboard{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">Doctor Dashboard</h2>
+            </div>
+            <div class="card-body">
+                <h3>Welcome, Dr. {{ user.first_name }} {{ user.last_name }}</h3>
+                <p>User Type: {{ user.get_user_type_display }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">Personal Information</h4>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        {% if user.profile_picture %}
+                            <img src="{{ user.profile_picture.url }}" alt="Profile Picture" class="img-fluid rounded-circle">
+                        {% else %}
+                            <img src="/media/default.jpg" alt="Default Profile" class="img-fluid rounded-circle">
+                        {% endif %}
+                    </div>
+                    <div class="col-md-8">
+                        <p><strong>Username:</strong> {{ user.username }}</p>
+                        <p><strong>Email:</strong> {{ user.email }}</p>
+                        <p><strong>First Name:</strong> {{ user.first_name }}</p>
+                        <p><strong>Last Name:</strong> {{ user.last_name }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">Address Information</h4>
+            </div>
+            <div class="card-body">
+                <p><strong>Address:</strong> {{ user.address_line1 }}</p>
+                <p><strong>City:</strong> {{ user.city }}</p>
+                <p><strong>State:</strong> {{ user.state }}</p>
+                <p><strong>Pincode:</strong> {{ user.pincode }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
